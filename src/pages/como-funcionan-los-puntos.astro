@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Boleto from '../components/Boleto.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/como-funcionan-los-puntos/';
+const faq = [
+  { q: '¿Por qué las tiendas dan puntos?', a: 'Para que vuelvas. El punto es una promesa de premio que solo se cumple si sigues comprando en la misma tienda. Para ti puede ser un buen trato si de todos modos ibas a comprar ahí.' },
+  { q: '¿Los puntos son dinero?', a: 'No exactamente. Tienen un valor en tu moneda dentro del programa, pero solo se usan ahí, con sus reglas, y pueden vencer.' },
+  { q: '¿Qué pasa con mis puntos si cierro mi cuenta?', a: 'Depende del programa; en muchos se pierden. Antes de darte de baja, canjea lo que tengas.' },
+];
+---
+<Base
+  title="Cómo funcionan los puntos de una tarjeta de lealtad"
+  description="Cómo funcionan los puntos: cómo se ganan, cuánto valen, por qué dos programas que parecen iguales no lo son y qué reglas revisar antes de juntar."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Cómo funcionan los puntos', path }]), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Cómo funcionan los puntos', path }]} />
+  <Boleto n="000130" texto="Cómo funcionan" />
+  <h1>Cómo funcionan los puntos, sin letra chica</h1>
+  <p class="lead">Todos los programas de puntos tienen las mismas piezas: cómo se ganan, cuánto valen, cómo se canjean y cuándo vencen. Si entiendes las cuatro, entiendes cualquier tarjeta.</p>
+
+  <div class="prosa">
+    <h2>Pieza 1: cómo se ganan</h2>
+    <p>La forma más común es por gasto: tantos puntos por cada tanto que pagas. Otras formas son por visita (un punto cada vez que compras, sin importar el monto), por producto (algunos productos dan puntos extra) o por acciones (registrarte, cumplir años, invitar a alguien). Un mismo programa puede combinar varias.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Forma de ganar</th><th>Cómo se ve</th><th>A quién le conviene</th></tr></thead>
+      <tbody>
+        <tr><td>Por gasto</td><td>«1 punto por cada 10 que gastas»</td><td>A quien hace compras grandes</td></tr>
+        <tr><td>Por visita</td><td>«1 punto por compra»</td><td>A quien compra seguido y poco</td></tr>
+        <tr><td>Por producto</td><td>«Puntos dobles en esta marca»</td><td>A quien ya compraba ese producto</td></tr>
+        <tr><td>Por acción</td><td>«Puntos de regalo en tu cumpleaños»</td><td>A todos, si no te piden nada a cambio</td></tr>
+      </tbody>
+    </table></div>
+    <p><span class="ej">ejemplo</span> Las frases de la tabla son ilustrativas; cada programa tiene las suyas.</p>
+
+    <h2>Pieza 2: cuánto valen</h2>
+    <p>Esta es la pieza que menos se ve. La tienda decide cuánto te da por tus puntos, y ese valor puede ser muy distinto de un programa a otro. Por eso «te damos 10 puntos por compra» no dice nada hasta que sabes cuánto vale cada punto. La cuenta está en <a href="/cuanto-vale-un-punto/">cuánto vale un punto</a>, con una calculadora.</p>
+    <p>Con las piezas 1 y 2 juntas sale el número que de verdad importa: cuánto te devuelven por lo que gastas. Ese porcentaje es el que sirve para comparar dos programas.</p>
+
+    <h2>Pieza 3: cómo se canjean</h2>
+    <p>Los puntos se convierten en algo: descuento en tu compra, un producto de catálogo, un vale o un premio fijo al llegar a cierta cantidad. Cada forma tiene sus reglas (mínimos, sucursales, productos que no aplican). Lo explicamos en <a href="/como-canjear-puntos/">cómo canjear puntos</a>.</p>
+
+    <h2>Pieza 4: cuándo vencen</h2>
+    <p>Muchos programas ponen fecha a los puntos: vencen un tiempo después de ganados, o si pasas cierto tiempo sin comprar. Es la pieza que más dinero le quita a la gente sin que se dé cuenta. Todo sobre esto, en <a href="/cuando-vencen-los-puntos/">cuándo vencen los puntos</a>.</p>
+
+    <h2>Por qué dos programas parecidos no son iguales</h2>
+    <p>Imagina dos tiendas. Una da muchos puntos por compra pero cada punto vale poco; la otra da pocos pero cada uno vale más. En el ticket, la primera parece más generosa. Con la cuenta, puede que sea al revés. Y si en la primera los puntos vencen pronto y en la segunda no, la diferencia crece.</p>
+    <p>Por eso no conviene elegir un programa por cómo suena. Conviene sacar el porcentaje que te devuelven y mirar el vencimiento.</p>
+
+    <h2>Tarjeta de puntos de papel, de plástico o en el celular</h2>
+    <p>La tarjeta es solo dónde se guarda la cuenta. Puede ser una tarjeta de plástico con un número, un número asociado a tu teléfono, una app o una tarjeta en la billetera del celular. Las de papel existen sobre todo en negocios pequeños, donde se marcan a mano. Lo importante es que tus puntos queden registrados a tu nombre: si la tarjeta se pierde y no hay registro, los puntos se pierden con ella.</p>
+
+    <h2>Un ejemplo completo, de la compra al premio</h2>
+    <p><span class="ej">ejemplo</span> Imagina un programa inventado: «1 punto por cada 10 que gastas; 100 puntos = 10 en tu moneda; los puntos vencen 12 meses después de ganarlos». Así se ve un año de compras:</p>
+    <ol>
+      <li><b>Ganas.</b> Gastas 800 al mes en esa tienda. Cada mes ganas 80 puntos; en un año, 960.</li>
+      <li><b>Valoras.</b> Cada punto vale 10 ÷ 100 = 0.10. Tus 960 puntos valen 96.</li>
+      <li><b>Comparas.</b> Gastaste 9,600 en el año y te devolvieron 96: el 1 %.</li>
+      <li><b>Vigilas el vencimiento.</b> Los 80 puntos de enero vencen el enero siguiente. Si no los usas, pierdes 8.</li>
+      <li><b>Canjeas.</b> Usas los puntos como descuento antes de que venzan los más viejos.</li>
+    </ol>
+    <p>Con este ejemplo puedes repetir la cuenta con tu tarjeta: cambia el gasto, la equivalencia y el plazo por los tuyos.</p>
+
+    <h2>Las reglas que cambian la cuenta</h2>
+    <p>Además de las cuatro piezas, casi todos los programas tienen reglas pequeñas que mueven el resultado. Conviene conocerlas antes de juntar:</p>
+    <ul>
+      <li><b>Productos que no suman.</b> Algunos productos o servicios no generan puntos. Si son justo los que más compras, el programa te devuelve menos.</li>
+      <li><b>Promociones de puntos extra.</b> Días o productos con puntos dobles. Si coinciden con lo que ibas a comprar, suben lo que te devuelven.</li>
+      <li><b>Mínimo para canjear.</b> Si tienes que juntar mucho antes de poder usar los puntos, corres más riesgo de que venzan.</li>
+      <li><b>Niveles.</b> Algunos programas te dan más puntos si gastas más en un periodo. Sirve solo si de todos modos ibas a gastar eso.</li>
+      <li><b>Cambios de reglas.</b> El programa puede cambiar la equivalencia o el catálogo. Revisa las reglas de vez en cuando.</li>
+    </ul>
+
+    <h2>Puntos, sellos, cashback: no es lo mismo</h2>
+    <p>Los puntos son una de varias formas de premiar al cliente que vuelve. Una tarjeta de sellos cuenta visitas o compras y da un premio fijo al completarse: no hay equivalencias que calcular. El cashback devuelve un porcentaje de lo que pagas como saldo para usar después. Cada una tiene su lógica, y la cuenta para saber si te conviene es la misma: cuánto te devuelven por lo que gastas y en qué plazo lo puedes usar.</p>
+
+    <h2>Qué pasa con tus datos</h2>
+    <p>Para darte puntos, la tienda necesita reconocerte: por eso te pide nombre, teléfono o correo. Con esos datos también sabe qué compras y cada cuánto. No es malo en sí, pero conviene saber para qué los usa. Busca en los términos del programa o en el aviso de privacidad de la tienda qué datos guarda, si los comparte con alguien y cómo pedir que los borren si te das de baja. Si no lo encuentras, pregúntalo en el servicio al cliente.</p>
+    <p>Una buena señal es que el programa te pida solo lo necesario para sumarte puntos. Si te pide mucho más, vale la pena preguntar por qué.</p>
+
+    <h2>Antes de inscribirte, revisa</h2>
+    <ul>
+      <li>Cuántos puntos dan por lo que gastas.</li>
+      <li>Cuánto vale cada punto.</li>
+      <li>Si hay mínimo para canjear.</li>
+      <li>Cuándo vencen.</li>
+      <li>Qué datos te piden y para qué los usan.</li>
+    </ul>
+    <p>Con eso sabes si el programa te conviene o si solo vas a llenar una cartera de tarjetas. Y si ya estás inscrito en varios, haz esta lista una vez para cada uno: quizá descubras que uno te devuelve mucho más que los otros y que vale la pena concentrar ahí tus compras.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+    <p>¿Y si eres tú quien piensa dar puntos en su tienda? Mira <a href="/programas-de-puntos-para-negocios-pequenos/">programas de puntos para negocios pequeños</a>.</p>
+  </div>
+  <Sigue path={path} />
+</Base>

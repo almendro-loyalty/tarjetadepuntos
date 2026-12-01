@@ -1,0 +1,16 @@
+# El Canje
+
+> Guías y calculadora en español sobre la tarjeta de puntos, para quien junta puntos en América Latina: cuánto vale un punto en tu moneda, cuánto te devuelve un programa, cuándo vencen los puntos y cómo canjearlos. No habla de programas de tiendas reales; enseña a sacar las cuentas con los datos de tu tarjeta. La calculadora corre en el navegador y no guarda datos.
+
+## Herramienta
+- [Cuánto vale un punto](https://tarjetadepuntos.com/cuanto-vale-un-punto/): puntos + equivalencia de tu tienda → valor en tu moneda, % que te devuelven y puntos que te faltan para un premio.
+
+## Guías
+- [Cómo canjear puntos](https://tarjetadepuntos.com/como-canjear-puntos/): 6 pasos y errores que hacen perder puntos.
+- [Cómo funcionan los puntos](https://tarjetadepuntos.com/como-funcionan-los-puntos/): cómo se ganan, cuánto valen, cómo se canjean y cuándo vencen.
+- [Cuándo vencen los puntos](https://tarjetadepuntos.com/cuando-vencen-los-puntos/): tres tipos de vencimiento y dónde buscar la fecha.
+- [Programas de puntos para negocios pequeños](https://tarjetadepuntos.com/programas-de-puntos-para-negocios-pequenos/): para un negocio pequeño, los sellos suelen ser más simples que los puntos; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://tarjetadepuntos.com/sobre-nosotros/)
+- [Privacidad](https://tarjetadepuntos.com/privacidad/)

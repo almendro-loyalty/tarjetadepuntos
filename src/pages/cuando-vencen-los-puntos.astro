@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Boleto from '../components/Boleto.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/cuando-vencen-los-puntos/';
+const pasos = [
+  { name: 'Busca los términos del programa', text: 'En la app, en la página de la tienda o en un folleto de la caja: la sección de vigencia o vencimiento.' },
+  { name: 'Identifica el tipo de vencimiento', text: 'Por fecha de ganancia, por inactividad o por fecha fija del año.' },
+  { name: 'Revisa tu saldo por fecha', text: 'Si el programa lo muestra, mira cuántos puntos vencen primero y cuándo.' },
+  { name: 'Anota la fecha', text: 'Ponla en tu calendario unas semanas antes, para tener tiempo de canjear.' },
+  { name: 'Canjea o compra antes', text: 'Canjea los puntos que vencen o, si el vencimiento es por inactividad, haz una compra para reiniciar el plazo.' },
+];
+const faq = [
+  { q: '¿Todos los puntos vencen?', a: 'No todos los programas ponen fecha, pero muchos sí. La única forma de saberlo es leer los términos de tu programa o preguntarlo en la caja.' },
+  { q: '¿Me tienen que avisar antes de que venzan?', a: 'Depende del programa y de las reglas de protección al consumidor de tu país. No cuentes con eso: anota tú la fecha.' },
+  { q: '¿Se pueden recuperar puntos vencidos?', a: 'En general no, pero preguntar no cuesta. Si crees que vencieron antes de lo que decían los términos, pide una revisión por escrito al servicio al cliente.' },
+];
+---
+<Base
+  title="Cuándo vencen los puntos y cómo no perder ninguno"
+  description="Cuándo vencen los puntos de tu tarjeta: los tres tipos de vencimiento, dónde buscar la fecha en los términos del programa y qué hacer antes de que pase."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Cuándo vencen los puntos', path }]), howToLd('Cómo saber cuándo vencen tus puntos', pasos), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Cuándo vencen los puntos', path }]} />
+  <Boleto n="000131" texto="Vencimiento" />
+  <h1>¿Cuándo vencen tus puntos? Encuentra la fecha</h1>
+  <p class="lead">Un punto vencido vale cero. Y casi nadie sabe cuándo vencen los suyos. No hay una regla para todos: cada programa pone la suya. Aquí está cómo encontrarla y qué hacer antes.</p>
+
+  <div class="prosa">
+    <h2>Los tres tipos de vencimiento</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Tipo</th><th>Cómo funciona</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>Por fecha de ganancia</td><td>Cada punto vence un tiempo después de que lo ganaste. Los más viejos vencen primero.</td><td>Canjea los viejos antes de su fecha.</td></tr>
+        <tr><td>Por inactividad</td><td>Todos tus puntos vencen si pasas cierto tiempo sin comprar o sin usarlos.</td><td>Una compra a tiempo reinicia el plazo.</td></tr>
+        <tr><td>Por fecha fija</td><td>Todos vencen el mismo día, por ejemplo al cerrar un periodo del programa.</td><td>Canjea antes de esa fecha.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Un programa puede usar uno de estos tipos o combinarlos. Por eso hay que leer las reglas de tu tarjeta, no las de otra.</p>
+
+    <h2>Dónde buscar la fecha</h2>
+    <ol>{pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}</ol>
+    <p>Si en los términos no encuentras nada sobre vencimiento, pregúntalo en la caja o en el servicio al cliente y pide que te lo digan por escrito (un correo o un mensaje). «No vencen» dicho en voz alta no sirve de mucho si después cambia.</p>
+
+    <h2>Por qué tantos puntos se pierden</h2>
+    <p>Los puntos se pierden por razones sencillas. Juntas para un premio grande y no llegas a tiempo. Dejas de ir a una tienda y olvidas que tenías saldo. Tienes la tarjeta en otra cartera. El programa cambia sus reglas y no te enteras. Ninguna es culpa tuya, pero todas se evitan con una fecha anotada.</p>
+
+    <h2>Qué hacer si tus puntos están por vencer</h2>
+    <ul>
+      <li><b>Canjéalos aunque no sea el premio ideal.</b> Cualquier cosa vale más que cero. Usa la <a href="/cuanto-vale-un-punto/">calculadora</a> para elegir la opción que más rinda.</li>
+      <li><b>Si el vencimiento es por inactividad, compra algo.</b> Una compra pequeña puede reiniciar el plazo. Confírmalo en los términos.</li>
+      <li><b>Si no te alcanza para nada, pregunta.</b> Algunos programas dejan usar puntos como descuento parcial aunque no llegues al mínimo de un premio.</li>
+    </ul>
+    <p>Los pasos para canjear bien están en <a href="/como-canjear-puntos/">cómo canjear puntos</a>.</p>
+
+    <h2>Si crees que te los quitaron antes</h2>
+    <p>Si tus puntos vencieron antes de lo que decían los términos, o si las reglas cambiaron sin aviso, junta tus tickets, capturas del saldo y los términos que leíste. Pide una revisión por escrito al servicio al cliente. Si no te responden, la oficina de protección al consumidor de tu país puede orientarte: en su página suele explicar qué derechos tienes con los programas de lealtad y cómo presentar una queja. No damos plazos ni reglas por país porque cambian; compruébalas ahí.</p>
+
+    <h2>Cuánto pierdes si se vencen</h2>
+    <p>Para saber si vale la pena correr a canjear, saca la cuenta: los puntos que vencen por el valor de un punto. <span class="ej">ejemplo</span> Si te vencen 600 puntos que valen 0.10 cada uno, pierdes 60 en tu moneda. Con la <a href="/cuanto-vale-un-punto/">calculadora</a> lo ves en segundos: escribe los puntos que vencen y la equivalencia de tu tienda.</p>
+    <p>Si la cifra es pequeña, quizá no valga un viaje especial a la tienda. Si es grande, organiza tu siguiente compra para usarlos antes de la fecha.</p>
+    <h2>Ojo con los cambios de reglas</h2>
+    <p>Un programa puede cambiar el plazo de vencimiento o la equivalencia. Revisa las reglas cada tanto, sobre todo si tienes un saldo grande, y guarda una captura de los términos el día que te inscribes.</p>
+    <h2>Un hábito que ayuda</h2>
+    <p>Una vez al mes, revisa el saldo de tus tarjetas de puntos. Anota cuánto tienes, cuánto vale (con la calculadora) y cuándo vence lo más viejo. Cinco minutos al mes y no pierdes ni uno.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+    <p>Para entender el resto de piezas del programa, lee <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>.</p>
+  </div>
+  <Sigue path={path} />
+</Base>

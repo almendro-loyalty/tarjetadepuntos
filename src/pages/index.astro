@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Calculadora from '../components/Calculadora.astro';
+import { PAGINAS, faqLd } from '../data/site';
+const faq = [
+  { q: '¿Qué es una tarjeta de puntos?', a: 'Es la tarjeta (de plástico, de papel o en una app) donde una tienda te va sumando puntos por cada compra. Cuando juntas suficientes, los cambias por un descuento, un producto o un servicio.' },
+  { q: '¿Cuánto vale un punto?', a: 'Depende de cada programa. La tienda define la equivalencia, por ejemplo 100 puntos = 10 en tu moneda. Con ese dato y tus puntos, la calculadora te dice cuánto tienes.' },
+  { q: '¿Los puntos vencen?', a: 'En muchos programas sí. La fecha y las reglas están en los términos del programa; si no las encuentras, pregúntalas en la caja o en el servicio al cliente.' },
+  { q: '¿Puedo cambiar mis puntos por dinero?', a: 'Normalmente no: se canjean dentro del mismo programa. Algunos permiten pagar una parte de la compra con puntos. Revisa las reglas de tu tarjeta.' },
+];
+---
+<Base
+  title="Tarjeta de puntos: cuánto vale tu punto | El Canje"
+  description="Tu tarjeta de puntos, en cuentas claras: calcula cuánto valen tus puntos en tu moneda, cuándo vencen y cómo canjearlos sin perder ninguno."
+  path="/"
+  ld={[faqLd(faq)]}
+  sticky={true}
+>
+  <section class="hero">
+    <div>
+      <p class="kicker">Cuentas claras, sin letra chica</p>
+      <h1>Tarjeta de puntos: cuánto vale tu punto y cuándo canjearlo</h1>
+      <p>Juntas puntos en el súper, en la farmacia, en la gasolinera y en la cafetería de la esquina. Pero ¿cuánto valen? Escribe tus puntos y la equivalencia de tu tienda, y te decimos cuánto tienes en tu moneda. Sin letra chica.</p>
+      <p><a class="btn sec" href="/cuanto-vale-un-punto/">Ver la calculadora completa</a></p>
+    </div>
+    <Calculadora h="p" />
+  </section>
+
+  <div class="prosa">
+    <h2>Qué es una tarjeta de puntos</h2>
+    <p>Una tarjeta de puntos es la cuenta que una tienda te lleva para premiarte por comprar. Cada vez que pagas, te suma puntos según lo que gastaste. Cuando juntas suficientes, los cambias por algo: un descuento, un producto, un servicio o parte de una compra. La tarjeta puede ser de plástico, de papel, un número asociado a tu teléfono o una app.</p>
+    <p>Lo que casi nunca dice la tarjeta es cuánto vale cada punto. Ese dato está en las reglas del programa, y es el que necesitas para saber si te conviene, cuándo canjear y cuánto pierdes si los dejas vencer.</p>
+
+    <h2>Las tres cuentas que tienes que saber</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Cuenta</th><th>Cómo se saca</th><th>Dónde está el dato</th></tr></thead>
+      <tbody>
+        <tr><td>Cuánto vale un punto</td><td>Lo que te dan ÷ los puntos que pide</td><td>Reglas del programa o la caja</td></tr>
+        <tr><td>Cuánto te devuelven</td><td>Valor de tus puntos ÷ lo que gastaste para ganarlos</td><td>Tus tickets o el estado de tu tarjeta</td></tr>
+        <tr><td>Cuándo vencen</td><td>Fecha de cada compra + el plazo del programa</td><td>Términos del programa</td></tr>
+      </tbody>
+    </table></div>
+    <p><span class="ej">ejemplo</span> Si tu tienda da 10 en tu moneda por cada 100 puntos, cada punto vale 0.10. Con 1,250 puntos tienes 125 para canjear. Si para ganarlos gastaste 5,000, te devolvieron el 2.5 %.</p>
+  </div>
+
+  <section aria-labelledby="guias-h">
+    <h2 id="guias-h">Las guías, boleto por boleto</h2>
+    <ul class="guias">
+      {PAGINAS.map((p) => <li><span class="ej">Nº {p.n}</span><br><a href={p.href}>{p.t}</a><p>{p.d}</p></li>)}
+    </ul>
+  </section>
+
+  <div class="prosa">
+    <h2>Por qué vale la pena sacar la cuenta</h2>
+    <p>Un programa de puntos puede ser un buen trato o casi nada, y desde fuera se ven iguales. Dos tiendas pueden darte «1 punto por cada compra» y que en una ese punto valga diez veces más que en la otra. Por eso conviene comparar con el mismo número: cuánto te devuelven por cada 100 que gastas.</p>
+    <p>También vale la pena por lo que se pierde. Los puntos que vencen, los que se quedan en una tarjeta que ya no usas o los que nunca registraste son dinero que se queda la tienda. Saber cuánto valen te ayuda a decidir si vale la pena ir por ellos.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+    <p>¿Tienes una tienda y piensas en un programa para tus clientes? Lee <a href="/programas-de-puntos-para-negocios-pequenos/">programas de puntos para negocios pequeños</a> antes de decidir.</p>
+  </div>
+
+  <Almendro campaign="home" />
+</Base>

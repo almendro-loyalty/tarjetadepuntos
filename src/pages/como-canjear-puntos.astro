@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Boleto from '../components/Boleto.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/como-canjear-puntos/';
+const pasos = [
+  { name: 'Revisa tu saldo', text: 'Mira cuántos puntos tienes en el ticket, la app o pidiéndolo en la caja.' },
+  { name: 'Revisa la fecha de vencimiento', text: 'Busca cuándo vencen tus puntos más viejos. Si vencen pronto, canjea esos primero.' },
+  { name: 'Mira las opciones de canje', text: 'Descuento en la compra, producto del catálogo, servicio o pago parcial. Anota cuántos puntos pide cada una.' },
+  { name: 'Saca la cuenta de cada opción', text: 'Divide el precio en la tienda entre los puntos que pide. Elige la que te dé más por punto.' },
+  { name: 'Canjea con tu identificación a la mano', text: 'Lleva la tarjeta, el número o el teléfono registrado, y pide el comprobante del canje.' },
+  { name: 'Revisa el saldo después', text: 'Confirma que te descontaron los puntos correctos y guarda el comprobante.' },
+];
+const faq = [
+  { q: '¿Dónde se canjean los puntos?', a: 'Donde lo diga el programa: en la caja, en la app o en la página de la tienda. Algunos permiten canjear en cualquier sucursal; otros, solo en algunas. Pregunta antes de ir.' },
+  { q: '¿Puedo canjear solo una parte de mis puntos?', a: 'En muchos programas sí, sobre todo cuando los puntos se usan como descuento. En los catálogos de premios normalmente canjeas exactamente los puntos que pide el premio.' },
+  { q: '¿Qué hago si no me reconocen los puntos?', a: 'Pide que revisen tu número o tu tarjeta, enseña tus tickets y, si no se resuelve, pide un número de reporte en el servicio al cliente. Guarda todo por escrito.' },
+  { q: '¿Me conviene esperar a juntar más?', a: 'Solo si sabes que no vencen antes y si el premio que buscas da más valor por punto. Si no, un punto canjeado hoy vale más que uno vencido mañana.' },
+];
+---
+<Base
+  title="Cómo canjear puntos sin perder valor: paso a paso"
+  description="Cómo canjear puntos de tu tarjeta paso a paso: saldo, vencimiento, qué opción te da más por punto y qué revisar en la caja para no perder ninguno."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Cómo canjear puntos', path }]), howToLd('Cómo canjear puntos', pasos), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Cómo canjear puntos', path }]} />
+  <Boleto n="000129" texto="Canjear" />
+  <h1>Cómo canjear tus puntos, paso a paso</h1>
+  <p class="lead">Canjear es la parte buena. Pero se puede hacer bien o mal: el mismo saldo puede darte un premio que vale mucho o uno que vale poco. Aquí van los pasos, en orden, y los errores que hacen que pierdas puntos.</p>
+
+  <div class="prosa">
+    <h2>Los pasos</h2>
+    <ol>{pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}</ol>
+
+    <h2>1. Revisa tu saldo</h2>
+    <p>Antes de cualquier cosa, necesitas saber cuántos puntos tienes. Según el programa, el saldo aparece en el ticket de tu última compra, en la app, en la página de la tienda o te lo dicen en la caja. Si tienes varias tarjetas del mismo programa (una vieja y una nueva, por ejemplo), pregunta si se pueden juntar antes de canjear.</p>
+
+    <h2>2. Mira cuándo vencen</h2>
+    <p>No todos tus puntos vencen el mismo día. En muchos programas cada compra genera puntos con su propia fecha, y los primeros que vencen son los más viejos. Si tienes puntos a punto de vencer, la decisión es fácil: canjéalos aunque el premio no sea el ideal. Un punto vencido vale cero. Todo esto está en la guía de <a href="/cuando-vencen-los-puntos/">cuándo vencen los puntos</a>.</p>
+
+    <h2>3. Conoce las formas de canje</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Forma</th><th>Cómo funciona</th><th>Qué revisar</th></tr></thead>
+      <tbody>
+        <tr><td>Descuento directo</td><td>Usas puntos para pagar parte de la compra</td><td>Cuánto vale cada punto al pagar</td></tr>
+        <tr><td>Catálogo de premios</td><td>Cambias puntos por un producto o servicio</td><td>Cuánto cuesta ese producto en la tienda</td></tr>
+        <tr><td>Cupón o vale</td><td>Cambias puntos por un vale para otra compra</td><td>Si el vale vence y si tiene mínimo de compra</td></tr>
+        <tr><td>Premio fijo</td><td>Al llegar a cierta cantidad, recibes algo</td><td>Si el premio cambia o se agota</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4. Saca la cuenta antes de elegir</h2>
+    <p>Este es el paso que casi todos se saltan. Para cada opción que te interesa, divide lo que cuesta en la tienda entre los puntos que pide. El resultado es cuánto vale cada punto en esa opción. Elige la que dé más.</p>
+    <p><span class="ej">ejemplo</span> Tienes 3,000 puntos. Opción 1: un producto que en la tienda cuesta 240 y pide 3,000 puntos → 0.08 por punto. Opción 2: descuento de 270 en tu compra por 3,000 puntos → 0.09 por punto. La opción 2 rinde más, aunque el producto parezca más atractivo.</p>
+    <p>La <a href="/cuanto-vale-un-punto/">calculadora de cuánto vale un punto</a> hace esta cuenta por ti: cambia la equivalencia para cada opción y compara.</p>
+
+    <h2>5. En la caja</h2>
+    <ul>
+      <li><b>Lleva lo que te identifica en el programa:</b> la tarjeta, el número o el teléfono registrado.</li>
+      <li><b>Di que quieres canjear antes de que cobren.</b> En muchos lugares el canje se aplica durante el cobro, no después.</li>
+      <li><b>Pide el comprobante.</b> Que diga cuántos puntos usaste y cuánto te queda.</li>
+      <li><b>Si algo no cuadra, pregúntalo ahí mismo.</b> Es más fácil arreglarlo en el momento que después.</li>
+    </ul>
+
+    <h2>6. Revisa el saldo después</h2>
+    <p>Un día después, revisa tu saldo en la app o en tu siguiente ticket. Confirma que te descontaron los puntos correctos. Si hay un error, ve con tu comprobante al servicio al cliente.</p>
+
+    <h2>Errores que te hacen perder puntos</h2>
+    <ul>
+      <li><b>Esperar demasiado.</b> Juntar para «el premio grande» mientras los puntos viejos vencen.</li>
+      <li><b>No registrar las compras.</b> Si no das tu número o tu tarjeta al pagar, esos puntos no se suman.</li>
+      <li><b>Tener varias cuentas.</b> Los puntos repartidos en dos tarjetas a veces no alcanzan para nada en ninguna.</li>
+      <li><b>Canjear sin comparar.</b> Elegir el premio que se ve mejor en lugar del que da más por punto.</li>
+      <li><b>Perder la tarjeta de papel.</b> Si el programa es de tarjeta física sin registro, perderla es perder los puntos.</li>
+    </ul>
+
+    <h2>Cuándo conviene canjear y cuándo esperar</h2>
+    <p>Canjear pronto tiene una ventaja clara: el punto que usas hoy no se puede vencer, perder ni devaluar si el programa cambia sus reglas. Esperar tiene sentido en pocos casos: cuando sabes que tus puntos no vencen pronto, cuando el premio que quieres da bastante más por punto que lo que tienes a tu alcance hoy y cuando de verdad vas a seguir comprando en esa tienda.</p>
+    <p>Una regla práctica: si no puedes decir con seguridad cuándo vencen tus puntos, canjéalos. Si lo sabes y te faltan pocos para un premio que rinde más, espera, pero anota la fecha. La <a href="/cuanto-vale-un-punto/">calculadora</a> te dice cuántos puntos te faltan para un premio si escribes su precio.</p>
+    <h2>Canjear en tienda o en línea</h2>
+    <p>Algunos programas dejan canjear en la tienda y en su página o app. No siempre dan lo mismo: el catálogo puede ser distinto, los costos de envío pueden comerse parte del valor y algunos premios solo existen en un lado. Antes de canjear en línea, suma el envío a la cuenta: si el premio vale 200 y el envío cuesta 50, tus puntos rindieron menos de lo que parecía. <span class="ej">ejemplo</span></p>
+    <h2>Si compartes los puntos con tu familia</h2>
+    <p>Algunos programas dejan sumar las compras de varias personas en una sola cuenta; otros no. Si en tu casa todos compran en la misma tienda con tarjetas distintas, pregunta si se pueden juntar: los puntos repartidos en varias cuentas tardan más en alcanzar un premio y vencen antes de que alguien los use.</p>
+    <h2>Si el canje no sale</h2>
+    <p>Si en la caja te dicen que no puedes canjear, pregunta por qué y pídelo por escrito: si es por un mínimo de puntos, por la sucursal, por el tipo de producto o por un error del sistema. Con esa respuesta, revisa los términos del programa. Si crees que no se respetaron, la oficina de protección al consumidor de tu país es la que puede orientarte; en su página suele explicar cómo presentar una queja.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+    <p>Si todavía no sabes cómo se ganan tus puntos, empieza por <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>.</p>
+  </div>
+  <Sigue path={path} />
+</Base>

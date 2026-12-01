@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Boleto from '../components/Boleto.astro';
+import Calculadora from '../components/Calculadora.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/cuanto-vale-un-punto/';
+const pasos = [
+  { name: 'Busca la equivalencia', text: 'En las reglas del programa, en el ticket o en la caja: cuántos puntos piden y qué te dan a cambio.' },
+  { name: 'Divide', text: 'Lo que te dan entre los puntos que piden. Ese es el valor de un punto en tu moneda.' },
+  { name: 'Multiplica por tus puntos', text: 'Tus puntos por el valor de un punto: eso es lo que tienes para canjear.' },
+  { name: 'Compara con lo que gastaste', text: 'El valor de tus puntos entre lo que gastaste para ganarlos te dice cuánto te devolvieron.' },
+];
+const faq = [
+  { q: '¿Cómo sé cuánto vale un punto?', a: 'Busca la equivalencia del programa (por ejemplo, 100 puntos = 10 en tu moneda) y divide: lo que te dan entre los puntos que piden. Si no está escrita, pregúntala en la caja.' },
+  { q: '¿Un punto vale lo mismo en todos los premios?', a: 'No siempre. Muchos programas dan más valor por punto en unos premios que en otros. Saca la cuenta con cada premio que te interese y elige el que te dé más por punto.' },
+  { q: '¿Es mejor un programa que da muchos puntos?', a: 'No necesariamente. Lo que importa es cuánto te devuelven por lo que gastas, no cuántos puntos ves en el ticket. Muchos puntos que valen poco pueden ser peor trato que pocos que valen mucho.' },
+  { q: '¿La calculadora guarda mis datos?', a: 'No. Las cuentas se hacen en tu navegador y no se mandan a ningún lado.' },
+];
+---
+<Base
+  title="Cuánto vale un punto: calculadora en tu moneda"
+  description="Calcula cuánto vale un punto de tu tarjeta: escribe tus puntos y la equivalencia de tu tienda. Te decimos el valor, cuánto te devuelven y cuánto te falta."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Cuánto vale un punto', path }]), howToLd('Cómo calcular cuánto vale un punto', pasos), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Cuánto vale un punto', path }]} />
+  <Boleto n="000128" texto="La calculadora" />
+  <h1>¿Cuánto vale un punto? Sácalo en tu moneda</h1>
+  <p class="lead">Escribe tus puntos y la equivalencia de tu tienda. Si quieres, agrega lo que gastaste y el premio que te interesa: te decimos cuánto te devolvieron y cuántos puntos te faltan.</p>
+
+  <Calculadora campaign="cuanto-vale-un-punto" />
+
+  <div class="prosa">
+    <h2>La cuenta, explicada</h2>
+    <p>El valor de un punto sale de una división: lo que la tienda te da, entre los puntos que te pide. Si por 100 puntos te dan 10 en tu moneda, cada punto vale 0.10. Si por 500 puntos te dan un producto que en la tienda cuesta 40, cada punto vale 0.08.</p>
+    <p>Con ese número, todo lo demás es multiplicar. Tus puntos por el valor de un punto te dicen cuánto tienes. Y si comparas ese total con lo que gastaste para ganarlo, sabes cuánto te devolvió el programa.</p>
+    <ol>{pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}</ol>
+
+    <h2>Tres ejemplos de cuenta</h2>
+    <p><span class="ej">ejemplo</span> Estos números son inventados para mostrar la cuenta. Haz la tuya con los de tu tarjeta.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Programa</th><th>Equivalencia</th><th>Valor de 1 punto</th><th>Con 2,000 puntos</th></tr></thead>
+      <tbody>
+        <tr><td>Tienda A</td><td>100 pts = 10</td><td>0.10</td><td>200</td></tr>
+        <tr><td>Tienda B</td><td>1,000 pts = 25</td><td>0.025</td><td>50</td></tr>
+        <tr><td>Tienda C</td><td>500 pts = un producto de 40</td><td>0.08</td><td>160</td></tr>
+      </tbody>
+    </table></div>
+    <p>Fíjate en la tienda B: si te da muchos más puntos por compra que la A, puede que termine siendo un trato parecido o mejor. Por eso la siguiente cuenta importa más.</p>
+
+    <h2>Cuánto te devuelven: el número para comparar</h2>
+    <p>Para comparar dos programas no basta con el valor del punto. Necesitas saber cuántos puntos te dan por lo que gastas. La cuenta es: valor de los puntos que ganaste ÷ lo que gastaste para ganarlos × 100. El resultado es el porcentaje que te devuelven.</p>
+    <p><span class="ej">ejemplo</span> Si gastaste 5,000 en tu moneda y ganaste 1,250 puntos que valen 0.10 cada uno, tienes 125. 125 ÷ 5,000 × 100 = 2.5 %. Por cada 100 que gastaste, te devolvieron 2.50.</p>
+    <p>Ese porcentaje es el que te sirve para comparar el programa del súper con el de la farmacia o con el de la tienda de ropa. Sácalo con tus tickets: suma lo que gastaste en un mes y mira cuántos puntos ganaste ese mes.</p>
+
+    <h2>Por qué el valor cambia según el premio</h2>
+    <p>Muchos programas tienen un catálogo de premios, y cada premio pide una cantidad distinta de puntos. Si divides el precio del premio en la tienda entre los puntos que pide, verás que no todos dan lo mismo por punto. Algunos premios rinden más; otros, menos. Antes de canjear, saca la cuenta con los dos o tres premios que te interesan y elige el que te dé más por punto.</p>
+    <p>Lo mismo pasa con los descuentos directos: a veces el programa da más valor si usas los puntos para pagar una parte de tu compra que si los cambias por un producto del catálogo, o al revés. Con la calculadora puedes probar cada opción cambiando la equivalencia.</p>
+
+    <h2>Lo que la cuenta no te dice</h2>
+    <ul>
+      <li><b>Cuándo vencen.</b> Un punto que vale 0.10 vale cero el día que vence. Lee <a href="/cuando-vencen-los-puntos/">cuándo vencen los puntos</a>.</li>
+      <li><b>Si hay mínimo para canjear.</b> Algunos programas piden juntar cierta cantidad antes de dejarte usar los puntos.</li>
+      <li><b>Si hay días con puntos dobles.</b> Si los hay, comprar ese día cambia la cuenta de cuánto te devuelven.</li>
+      <li><b>Si los puntos se pueden pasar a otra persona.</b> Casi nunca, pero vale preguntar.</li>
+    </ul>
+    <p>Para lo que sigue, mira <a href="/como-canjear-puntos/">cómo canjear puntos</a> y, si todavía no tienes claro cómo se ganan, <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>.</p>
+
+    <h2>Dónde encontrar la equivalencia</h2>
+    <p>Si no sabes cuánto te da tu tienda por tus puntos, busca en este orden:</p>
+    <ol>
+      <li><b>El ticket.</b> Algunos programas imprimen tu saldo y, a veces, su valor en tu moneda.</li>
+      <li><b>Las reglas o términos del programa.</b> En la app, en la página de la tienda o en un folleto en la caja.</li>
+      <li><b>La caja o el servicio al cliente.</b> Pregunta: «¿cuánto me dan por mis puntos?». Si te dicen un producto, pregunta cuánto cuesta en la tienda.</li>
+    </ol>
+    <p>Si después de buscar nadie sabe decirte cuánto vale un punto, eso también es un dato: un programa claro te dice cuánto te da.</p>
+
+    <h2>Una cuenta rápida sin calculadora</h2>
+    <p>Si estás en la caja y no tienes tiempo, usa este atajo: mira cuántos puntos necesitas para 100 en tu moneda. Si necesitas 1,000 puntos, cada punto vale 0.10; si necesitas 4,000, vale 0.025. Cuantos más puntos pida para lo mismo, menos vale cada uno. Con ese número en la cabeza puedes decidir en segundos si un premio te conviene o si es mejor guardar los puntos para otra cosa.</p>
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+  </div>
+  <Sigue path={path} />
+</Base>

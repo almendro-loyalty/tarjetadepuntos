@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Boleto from '../components/Boleto.astro';
+---
+<Base
+  title="Sobre nosotros · El Canje"
+  description="Quién hace El Canje, cómo sacamos las cuentas de las tarjetas de puntos sin inventar datos y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+>
+  <article class="prosa">
+    <Boleto n="000001" texto="Quiénes somos" />
+    <h1>Quiénes somos</h1>
+    <p>El Canje es un sitio hecho por un equipo editorial que escribe para quien junta puntos en América Latina y quiere saber cuánto tiene, cuándo se le vence y cómo sacarle más. Cuentas claras y sin letra chica.</p>
+    <p class="propiedad"></p>
+    <h2>Qué encuentras aquí</h2>
+    <ul>
+      <li>La <a href="/cuanto-vale-un-punto/">calculadora de cuánto vale un punto</a>, que corre en tu navegador.</li>
+      <li>Guías: <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>, <a href="/como-canjear-puntos/">cómo canjear</a> y <a href="/cuando-vencen-los-puntos/">cuándo vencen</a>.</li>
+      <li>Para quien tiene una tienda: <a href="/programas-de-puntos-para-negocios-pequenos/">programas de puntos para negocios pequeños</a>.</li>
+    </ul>
+    <h2>Cómo escribimos</h2>
+    <ul>
+      <li><b>No inventamos datos.</b> No hablamos de programas de tiendas reales ni damos cifras o reglas por país que no podamos comprobar. Te decimos dónde buscarlas.</li>
+      <li><b>Los números de ejemplo son cuentas</b> y los marcamos como ejemplo, para que repitas la operación en tu moneda.</li>
+    </ul>
+    <h2>Cómo hacemos las recomendaciones</h2>
+    <p>Cuando recomendamos una herramienta, la nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. La calculadora y las guías son gratis y sirven aunque nunca uses lo que recomendamos.</p>
+    <h2>Contacto</h2>
+    <p>¿Una cuenta no te cuadra? Escríbenos a <a href="mailto:hola@tarjetadepuntos.com">hola@tarjetadepuntos.com</a>.</p>
+  </article>
+</Base>

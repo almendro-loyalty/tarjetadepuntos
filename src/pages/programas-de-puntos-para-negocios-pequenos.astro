@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Boleto from '../components/Boleto.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/programas-de-puntos-para-negocios-pequenos/';
+const faq = [
+  { q: '¿Un negocio pequeño necesita un programa de puntos?', a: 'Necesita una razón para que el cliente vuelva. Un programa de puntos es una forma; una tarjeta de sellos es otra, más simple. Elige la que tu cliente entienda sin explicación.' },
+  { q: '¿Qué es más simple: los puntos o una tarjeta de sellos?', a: 'Para un negocio pequeño, los sellos suelen ser más simples: una compra, un sello; tantos sellos, un premio. No hay que calcular cuánto vale un punto ni explicar equivalencias.' },
+  { q: '¿Cuántos sellos pongo?', a: 'Depende de cada cuánto vuelve tu cliente. Si viene varias veces por semana, más casillas; si viene cada pocas semanas, menos. Haz la cuenta con tu propio ritmo de visitas.' },
+  { q: '¿Cuándo sí convienen los puntos?', a: 'Cuando tus clientes gastan montos muy distintos y quieres premiar más al que gasta más. Ahí los puntos por gasto reparten mejor. A cambio, son más difíciles de explicar.' },
+];
+---
+<Base
+  title="Programa de puntos para tu negocio pequeño: cómo armarlo"
+  description="¿Tienes una tienda y piensas dar puntos? Qué piezas lleva un programa, por qué para un negocio pequeño los sellos suelen ser más simples y cómo empezar."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Negocios pequeños', path }]), faqLd(faq)]}
+  sticky={true}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Negocios pequeños', path }]} />
+  <Boleto n="000132" texto="Boleto final · para tu negocio" />
+  <h1>Programas de puntos para negocios pequeños: cómo armar el tuyo</h1>
+  <p class="lead">Ya sabes cómo se ve un programa de puntos desde el lado del cliente. Si tienes una cafetería, una panadería, una barbería o una tienda de barrio, aquí va el otro lado: qué decidir, qué te va a costar en tiempo y por qué quizá te conviene algo más simple.</p>
+
+  <div class="prosa">
+    <h2>Lo que tu cliente tiene que entender en 5 segundos</h2>
+    <p>En las otras guías de este sitio hicimos cuentas: valor del punto, porcentaje que te devuelven, fecha de vencimiento. Si tú, como cliente, necesitas una calculadora para entender un programa, imagina a tu cliente en la caja de tu negocio, con prisa. Un programa para un negocio pequeño tiene que entenderse sin cuentas: «compras, juntas, te llevas algo».</p>
+
+    <h2>Las piezas que tienes que decidir</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Pieza</th><th>Con puntos</th><th>Con sellos</th></tr></thead>
+      <tbody>
+        <tr><td>Cómo se gana</td><td>Tantos puntos por cada tanto que gasta</td><td>Un sello por compra o por visita</td></tr>
+        <tr><td>Cuánto vale</td><td>Tienes que definir y explicar la equivalencia</td><td>No hace falta: el premio está escrito</td></tr>
+        <tr><td>Cómo se canjea</td><td>Catálogo, descuento o vale</td><td>Al llenar la tarjeta, el premio</td></tr>
+        <tr><td>Qué tiene que hacer tu equipo</td><td>Calcular y registrar puntos en cada compra</td><td>Poner un sello</td></tr>
+        <tr><td>Qué tiene que entender tu cliente</td><td>Equivalencias, mínimos, catálogo</td><td>Cuántos sellos le faltan</td></tr>
+      </tbody>
+    </table></div>
+    <p>Para un negocio pequeño, los sellos suelen ser más simples que los puntos. No porque los puntos sean malos: porque piden más trabajo a tu equipo y más atención a tu cliente, y en un negocio de barrio los dos tienen poco tiempo.</p>
+
+    <h2>Cuándo sí tienen sentido los puntos</h2>
+    <p>Si tus clientes gastan montos muy distintos (uno compra un café, otro compra para toda la oficina) y quieres premiar en proporción, los puntos por gasto reparten mejor. También si vendes muchos productos distintos y quieres empujar algunos con puntos extra. En esos casos, define una equivalencia redonda y fácil de recordar, escríbela en la tarjeta y entrena a tu equipo para explicarla en una frase.</p>
+
+    <h2>Cómo armar una tarjeta de sellos para tu negocio</h2>
+    <ol>
+      <li><b>Mira cada cuánto vuelve tu cliente.</b> Si viene varias veces por semana, la tarjeta puede tener más casillas; si viene cada pocas semanas, menos.</li>
+      <li><b>Elige un premio que dé ganas y que puedas pagar.</b> Lo que regalas te cuesta lo que te cuesta a ti, no lo que cobras.</li>
+      <li><b>Escribe la regla en una frase.</b> «Un sello por cada compra. Al completar, tu premio».</li>
+      <li><b>Decide dónde vive la tarjeta.</b> En papel o en el celular de tu cliente.</li>
+      <li><b>Entrena a tu equipo.</b> Que la ofrezcan en cada cobro. Si no la ofrecen, nadie la usa.</li>
+    </ol>
+    <p><span class="ej">ejemplo</span> Una cuenta para decidir el premio: si tu ticket promedio es 50 en tu moneda y la tarjeta tiene 10 sellos, tu cliente gastó unos 500 para llegar al premio. Si el premio te cuesta 15, regalaste el 3 % de lo que vendiste. Haz la cuenta con tus números.</p>
+  </div>
+
+  <Transicion campaign="transicion" titulo="Si eliges sellos, que no sean de papel">
+    <p slot="intro" class="intro">La tarjeta de sellos de papel es barata de imprimir, pero tiene cuatro problemas que tu cliente conoce bien:</p>
+  </Transicion>
+
+  <Almendro campaign="transicion" ampliada={true} />
+
+  <section class="prosa faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Preguntas frecuentes</h2>
+    {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    <p>Del lado del cliente: <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>, <a href="/cuanto-vale-un-punto/">cuánto vale un punto</a> y <a href="/cuando-vencen-los-puntos/">cuándo vencen</a>.</p>
+  </section>
+  <Sigue path={path} />
+</Base>

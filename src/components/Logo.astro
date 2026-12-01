@@ -1,0 +1,5 @@
+---
+interface Props { size?: number }
+const { size = 40 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48" style="overflow:visible"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter></defs><g filter="url(#rough)"><path d="M6 14h36v6a4 4 0 0 0 0 8v6H6v-6a4 4 0 0 0 0-8z" fill="var(--c2)" stroke="var(--c5)" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 14v20" stroke="var(--c5)" stroke-width="1.6" stroke-dasharray="2 2.4"/><path d="M29 18l2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6z" fill="var(--c3)" stroke="var(--c5)" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
