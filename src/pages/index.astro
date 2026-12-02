@@ -18,13 +18,19 @@ const faq = [
   sticky={true}
 >
   <section class="hero">
-    <div>
+    <div class="h-a">
       <p class="kicker">Cuentas claras, sin letra chica</p>
       <h1>Tarjeta de puntos: cuánto vale tu punto y cuándo canjearlo</h1>
-      <p>Juntas puntos en el súper, en la farmacia, en la gasolinera y en la cafetería de la esquina. Pero ¿cuánto valen? Escribe tus puntos y la equivalencia de tu tienda, y te decimos cuánto tienes en tu moneda. Sin letra chica.</p>
-      <p><a class="btn sec" href="/cuanto-vale-un-punto/">Ver la calculadora completa</a></p>
+      <p class="frase">Escribe tus puntos y te decimos cuánto valen en tu moneda.</p>
+      <a class="btn sec btn-heroe" href="#calc">Calcula cuánto vale tu punto</a>
     </div>
-    <Calculadora h="p" />
+    <div class="h-c" id="calc">
+      <Calculadora h="p" />
+    </div>
+    <div class="h-b">
+      <p>Juntas puntos en el súper, en la farmacia, en la gasolinera y en la cafetería de la esquina. Pero ¿cuánto valen? Escribe tus puntos y la equivalencia de tu tienda, y te decimos cuánto tienes en tu moneda. Sin letra chica.</p>
+      <p><a href="/cuanto-vale-un-punto/">Ver la calculadora completa</a></p>
+    </div>
   </section>
 
   <div class="prosa">
@@ -63,5 +69,5 @@ const faq = [
     <p>¿Tienes una tienda y piensas en un programa para tus clientes? Lee <a href="/programas-de-puntos-para-negocios-pequenos/">programas de puntos para negocios pequeños</a> antes de decidir.</p>
   </div>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>

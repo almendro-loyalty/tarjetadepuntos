@@ -1,8 +1,9 @@
 ---
 import Transicion from './Transicion.astro';
-interface Props { campaign?: string; titulo?: string; h?: 'h2' | 'p' }
-const { campaign, titulo = '¿Cuánto vale tu punto?', h = 'h2' } = Astro.props;
+interface Props { transicion?: boolean; titulo?: string; h?: 'h2' | 'p' }
+const { transicion = false, titulo = '¿Cuánto vale tu punto?', h = 'h2' } = Astro.props;
 ---
+<p class="pasos-l"><span><b>1</b> Escribe tus puntos ·</span> <span><b>2</b> Elige tu tienda ·</span> <span><b>3</b> Mira cuánto valen</span></p>
 <section class="calc" aria-label="Calculadora: cuánto vale tu punto" data-calc>
   <span class="e-tk" aria-hidden="true">Nº 000128</span>
   {h === 'h2' ? <h2>{titulo}</h2> : <p style="font:400 24px var(--fd);margin:0 0 10px">{titulo}</p>}
@@ -20,8 +21,8 @@ const { campaign, titulo = '¿Cuánto vale tu punto?', h = 'h2' } = Astro.props;
     <ul data-lista><li>Cada punto vale <b>0.10</b> en tu moneda.</li></ul>
   </div>
 </section>
-{campaign && (
-  <Transicion campaign={campaign} titulo="¿Y si el negocio eres tú?" oculto={true}>
+{transicion && (
+  <Transicion titulo="¿Y si el negocio eres tú?" oculto={true}>
     <p slot="intro" class="intro">Si tienes una tienda y estás pensando en darle algo a tus clientes para que vuelvan, ya viste lo que tuviste que hacer: buscar la equivalencia, multiplicar, comparar. Para un negocio pequeño, los sellos suelen ser más simples que los puntos: una compra, un sello; tantos sellos, un premio. Y si los sellos van en papel, pasa esto:</p>
   </Transicion>
 )}
@@ -61,7 +62,10 @@ const { campaign, titulo = '¿Cuánto vale tu punto?', h = 'h2' } = Astro.props;
     return true;
   };
   c.querySelector('[data-calcular]')!.addEventListener('click', () => {
-    if (calc()) { const t = document.getElementById('transicion'); if (t) t.hidden = false; }
+    if (calc()) {
+      const t = document.getElementById('transicion'); if (t) t.hidden = false;
+      document.dispatchEvent(new CustomEvent('alm:resultado'));
+    }
   });
   c.querySelectorAll('input').forEach((i) => i.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') (c.querySelector('[data-calcular]') as HTMLElement).click(); }));
 </script>
