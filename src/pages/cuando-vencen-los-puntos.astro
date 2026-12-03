@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Boleto from '../components/Boleto.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/cuando-vencen-los-puntos/';
 const pasos = [
   { name: 'Busca los términos del programa', text: 'En la app, en la página de la tienda o en un folleto de la caja: la sección de vigencia o vencimiento.' },
@@ -73,5 +74,6 @@ const faq = [
     </section>
     <p>Para entender el resto de piezas del programa, lee <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>.</p>
   </div>
+  <BloqueGuia tema="cuándo vencen tus puntos" ruta="/cuando-vencen-los-puntos/" />
   <Sigue path={path} />
 </Base>

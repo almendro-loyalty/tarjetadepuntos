@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Boleto from '../components/Boleto.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/como-canjear-puntos/';
 const pasos = [
   { name: 'Revisa tu saldo', text: 'Mira cuántos puntos tienes en el ticket, la app o pidiéndolo en la caja.' },
@@ -93,5 +94,6 @@ const faq = [
     </section>
     <p>Si todavía no sabes cómo se ganan tus puntos, empieza por <a href="/como-funcionan-los-puntos/">cómo funcionan los puntos</a>.</p>
   </div>
+  <BloqueGuia tema="cómo canjear tus puntos" ruta="/como-canjear-puntos/" />
   <Sigue path={path} />
 </Base>

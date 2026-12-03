@@ -1,0 +1,14 @@
+---
+// Bloque corto al final de cada guía (Fase 2, aprobado por Juan el 3-dic-2026). Estilo: clases ya existentes del sitio.
+import { almendroUrl } from '../data/site';
+interface Props { tema: string; ruta: string }
+const { tema, ruta } = Astro.props;
+const link = almendroUrl('recomienda', ruta);
+const msg = "¿Y si tu tarjeta de sellos viviera en el celular de tus clientes? Mira esto, se prueba una semana gratis:";
+const href = `https://wa.me/?text=${encodeURIComponent(`${msg} ${link}`)}`;
+---
+<aside class="trans" data-bloque="recomienda" aria-label="Nuestra recomendación">
+  <p class="trans-t">Ya sabes {tema}. Si tu tienda de siempre todavía te da una tarjeta de papel que se borra, pásale el dato de la tarjeta de lealtad digital Almendro: así tus sellos se ven claros en tu celular.</p>
+  <p class="trans-t">Lo justo es decirlo: Almendro no da puntos; trabaja con sellos y membresía. Al negocio le cuesta menos de $1 al día y tiene una semana de prueba.</p>
+  <a class="btn" href={href} target="_blank" rel="noopener sponsored">Recomiéndala por WhatsApp →</a>
+</aside>

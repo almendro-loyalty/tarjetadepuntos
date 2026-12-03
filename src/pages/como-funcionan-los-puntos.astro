@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Boleto from '../components/Boleto.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/como-funcionan-los-puntos/';
 const faq = [
   { q: '¿Por qué las tiendas dan puntos?', a: 'Para que vuelvas. El punto es una promesa de premio que solo se cumple si sigues comprando en la misma tienda. Para ti puede ser un buen trato si de todos modos ibas a comprar ahí.' },
@@ -100,5 +101,6 @@ const faq = [
     </section>
     <p>¿Y si eres tú quien piensa dar puntos en su tienda? Mira <a href="/programas-de-puntos-para-negocios-pequenos/">programas de puntos para negocios pequeños</a>.</p>
   </div>
+  <BloqueGuia tema="cómo funcionan los puntos" ruta="/como-funcionan-los-puntos/" />
   <Sigue path={path} />
 </Base>
